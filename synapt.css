@@ -497,6 +497,21 @@ section { position: relative; }
 [data-feat-layout="plain"] .feat { background: transparent; padding: 28px 0 0; border-top: 1px solid var(--line); min-height: 0; }
 [data-feat-layout="plain"] .feat:hover { background: transparent; }
 
+/* Quick Paste block in the SynaptClip section ------------------- */
+.qp { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: center; margin: 0 0 72px; }
+.qp h3 {
+  font-family: var(--mono);
+  font-size: clamp(21px, 2.1vw, 27px);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.04em;
+}
+.qp p { color: var(--fg-dim); font-size: 14.5px; margin-top: 14px; text-wrap: pretty; }
+.qp .qp-keys { color: var(--fg); font-size: 13px; }
+.qp .qp-note { font-size: 13px; }
+.qp-shot img { display: block; width: 100%; height: auto; }
+@media (max-width: 900px) { .qp { grid-template-columns: 1fr; gap: 28px; } }
+
 .feat-tech { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 34px; }
 .chip {
   font-family: var(--mono);

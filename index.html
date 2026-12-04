@@ -406,6 +406,21 @@
       <p class="shot-cap mono">SynaptClip panel · history, auto-categories and a paired device</p>
     </div>
 
+    <!-- Quick Paste. The pictures are copies of synapt-clip/src/assets/quickpaste/
+         without the light colour override, since this page is always dark. -->
+    <div class="qp reveal" id="quick-paste">
+      <div class="qp-text">
+        <h3>Quick Paste</h3>
+        <p>Hold the Quick Paste shortcut to bring up your most recent clips over the app you are in. Press V again to move to the next one, and let go to paste it where you were typing.</p>
+        <p class="qp-keys mono">Ctrl+Alt+V on Windows and Linux, Control+Option+V on macOS. You can change it in Settings.</p>
+        <p class="qp-note">Part of SynaptClip 0.7.0. On macOS, pasting for you needs Accessibility permission; until you allow it, Quick Paste copies the clip. On Linux with Wayland it copies the clip and you paste it yourself, and some apps, such as ones running as administrator on Windows, only receive a copy.</p>
+      </div>
+      <picture class="qp-shot">
+        <source srcset="assets/quickpaste/quickpaste-demo-static.svg" media="(prefers-reduced-motion: reduce)" />
+        <img src="assets/quickpaste/quickpaste-demo.svg" width="960" height="560" loading="lazy" decoding="async" alt="Animation of Quick Paste: a row of recent clips opens over an app, the highlight steps from clip to clip, and the chosen clip is pasted into the app's text field." />
+      </picture>
+    </div>
+
     <div class="feat-grid">
       <div class="feat reveal">
         <h4>Full clipboard history</h4>
