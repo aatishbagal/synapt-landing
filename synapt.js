@@ -473,4 +473,18 @@
     }
   });
 
+  /* Quick Paste keycaps: start their loop when the animation they follow has
+     loaded, so the key presses line up with what the picture shows. */
+  var qpCombo = document.querySelector(".qp-combo");
+  var qpImg = document.querySelector("#quick-paste .qp-shot img");
+  if (qpCombo && qpImg) {
+    var startKeys = function () {
+      qpCombo.classList.remove("is-playing");
+      void qpCombo.offsetWidth;
+      qpCombo.classList.add("is-playing");
+    };
+    if (qpImg.complete && qpImg.naturalWidth > 0) startKeys();
+    qpImg.addEventListener("load", startKeys);
+  }
+
 })();

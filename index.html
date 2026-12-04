@@ -415,10 +415,22 @@
         <p class="qp-keys mono">Ctrl+Alt+V on Windows and Linux, Control+Option+V on macOS. You can change it in Settings.</p>
         <p class="qp-note">Part of SynaptClip 0.7.0. On macOS, pasting for you needs Accessibility permission; until you allow it, Quick Paste copies the clip. On Linux with Wayland it copies the clip and you paste it yourself, and some apps, such as ones running as administrator on Windows, only receive a copy.</p>
       </div>
-      <picture class="qp-shot">
-        <source srcset="assets/quickpaste/quickpaste-demo-static.svg" media="(prefers-reduced-motion: reduce)" />
-        <img src="assets/quickpaste/quickpaste-demo.svg" width="960" height="560" loading="lazy" decoding="async" alt="Animation of Quick Paste: a row of recent clips opens over an app, the highlight steps from clip to clip, and the chosen clip is pasted into the app's text field." />
-      </picture>
+      <div class="qp-media">
+        <picture class="qp-shot">
+          <source srcset="assets/quickpaste/quickpaste-demo-static.svg" media="(prefers-reduced-motion: reduce)" />
+          <img src="assets/quickpaste/quickpaste-demo.svg" width="960" height="560" loading="lazy" decoding="async" alt="Animation of Quick Paste: a row of recent clips opens over an app, the highlight steps from clip to clip, and the chosen clip is pasted into the app's text field." />
+        </picture>
+        <!-- The macOS shortcut, pressed in time with the animation above:
+             Control and Option held, V tapped once to open and three times to
+             move, then let go to paste. The shortcut is also given in text. -->
+        <div class="qp-combo" aria-hidden="true">
+          <span class="qp-key qp-key-mod"><span class="qp-glyph">&#8963;</span>control</span>
+          <span class="qp-plus">+</span>
+          <span class="qp-key qp-key-mod"><span class="qp-glyph">&#8997;</span>option</span>
+          <span class="qp-plus">+</span>
+          <span class="qp-key qp-key-v">V</span>
+        </div>
+      </div>
     </div>
 
     <div class="feat-grid">

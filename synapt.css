@@ -510,6 +510,55 @@ section { position: relative; }
 .qp .qp-keys { color: var(--fg); font-size: 13px; }
 .qp .qp-note { font-size: 13px; }
 .qp-shot img { display: block; width: 100%; height: auto; }
+.qp-media { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+
+/* Mac keycaps under the Quick Paste animation. Timed against the demo's 8s
+   loop (assets/quickpaste/quickpaste-demo.svg): Quick Paste opens at 7.5%,
+   the highlight moves at 22.5%, 32.5% and 42.5%, and the clip is pasted at
+   57.5%. synapt.js restarts the keys when the picture loads so both start
+   together. */
+.qp-combo { --qp-key-down: rgba(var(--accent-rgb), 0.3); display: flex; justify-content: center; align-items: center; gap: 12px; }
+.qp-plus { font-family: var(--mono); font-size: 13px; color: var(--fg-faint); }
+.qp-key {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  height: 56px;
+  min-width: 56px;
+  padding: 8px 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  background: var(--bg-2);
+  color: var(--fg-dim);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1;
+}
+.qp-key-mod { min-width: 92px; }
+.qp-glyph { align-self: flex-end; font-size: 14px; }
+.qp-key-v { justify-content: center; align-items: center; font-size: 19px; }
+.qp-combo.is-playing .qp-key { animation: 8s linear infinite both; }
+.qp-combo.is-playing .qp-key-mod { animation-name: qp-key-hold; }
+.qp-combo.is-playing .qp-key-v { animation-name: qp-key-tap; }
+/* Down: accent border and wash, pushed in by a pixel. */
+@keyframes qp-key-hold {
+  0%, 3.9%     { border-color: var(--line-2); background-color: var(--bg-2); color: var(--fg-dim); transform: none; }
+  4%, 57.4%    { border-color: var(--accent); background-color: var(--qp-key-down); color: var(--fg); transform: translateY(1px); }
+  57.5%, 100%  { border-color: var(--line-2); background-color: var(--bg-2); color: var(--fg-dim); transform: none; }
+}
+@keyframes qp-key-tap {
+  0%, 6.4%     { border-color: var(--line-2); background-color: var(--bg-2); color: var(--fg-dim); transform: none; }
+  6.5%, 8.4%   { border-color: var(--accent); background-color: var(--qp-key-down); color: var(--fg); transform: translateY(1px); }
+  8.5%, 21.4%  { border-color: var(--line-2); background-color: var(--bg-2); color: var(--fg-dim); transform: none; }
+  21.5%, 23.4% { border-color: var(--accent); background-color: var(--qp-key-down); color: var(--fg); transform: translateY(1px); }
+  23.5%, 31.4% { border-color: var(--line-2); background-color: var(--bg-2); color: var(--fg-dim); transform: none; }
+  31.5%, 33.4% { border-color: var(--accent); background-color: var(--qp-key-down); color: var(--fg); transform: translateY(1px); }
+  33.5%, 41.4% { border-color: var(--line-2); background-color: var(--bg-2); color: var(--fg-dim); transform: none; }
+  41.5%, 43.4% { border-color: var(--accent); background-color: var(--qp-key-down); color: var(--fg); transform: translateY(1px); }
+  43.5%, 100%  { border-color: var(--line-2); background-color: var(--bg-2); color: var(--fg-dim); transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .qp-combo.is-playing .qp-key { animation: none; } }
 @media (max-width: 900px) { .qp { grid-template-columns: 1fr; gap: 28px; } }
 
 .feat-tech { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 34px; }
